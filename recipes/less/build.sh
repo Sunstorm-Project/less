@@ -1,7 +1,7 @@
 PKG_CODE="SSTless"
 VERSION="692"
 URL="https://www.greenwoodsoftware.com/less/less-692.tar.gz"
-SHA256=""
+SHA256="61300f603798ecf1d7786570789f0ff3f5a1acf075a6fb9f756837d166e37d14"
 
 build_less() {
     banner "Building: less ${VERSION}"
@@ -9,6 +9,7 @@ build_less() {
     rm -rf "$dest" "${WORK}/less-${VERSION}"
 
     download "${URL}" "${SOURCES}/less-${VERSION}.tar.gz"
+    verify_sha256 "${SOURCES}/less-${VERSION}.tar.gz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/less-${VERSION}.tar.gz"
 
     # less needs special handling: its Makefile links lesskey without LIBS,
